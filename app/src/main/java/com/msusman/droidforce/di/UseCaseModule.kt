@@ -4,6 +4,7 @@ import com.msusman.droidforce.domain.usecase.CheckModelInstallationUseCase
 import com.msusman.droidforce.domain.usecase.CreateConversationUseCase
 import com.msusman.droidforce.domain.usecase.DeleteConversationUseCase
 import com.msusman.droidforce.domain.usecase.DownloadModelUseCase
+import com.msusman.droidforce.domain.usecase.DownloadVoiceModelsUseCase
 import com.msusman.droidforce.domain.usecase.GenerateResponseUseCase
 import com.msusman.droidforce.domain.usecase.GetConversationUseCase
 import com.msusman.droidforce.domain.usecase.GetConversationsUseCase
@@ -23,4 +24,5 @@ val useCaseModule = module {
     factory { GenerateResponseUseCase(get(), get(), get(), get()) }
     factory { CheckModelInstallationUseCase(get()) }
     factory { DownloadModelUseCase(get()) }
+    factory { DownloadVoiceModelsUseCase(get()) }
 }

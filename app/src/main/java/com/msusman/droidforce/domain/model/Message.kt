@@ -6,5 +6,7 @@ data class Message(
     val role: Role,
     val content: String,
     val createdAt: Long,
-    val status: MessageStatus = MessageStatus.COMPLETE
+    val status: MessageStatus = MessageStatus.COMPLETE,
+    val isVoice: Boolean = false,
+    val audioPath: String? = null
 )

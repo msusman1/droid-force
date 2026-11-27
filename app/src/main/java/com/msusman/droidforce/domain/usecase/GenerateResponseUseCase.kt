@@ -18,7 +18,7 @@ class GenerateResponseUseCase(
     private val modelRepository: ModelRepository,
     private val localLlmEngine: LocalLlmEngine
 ) {
-    operator fun invoke(conversationId: String, prompt: String): Flow<String> = flow {
+    operator fun invoke(conversationId: String, prompt: String, voiceResponse: Boolean = false): Flow<String> = flow {
         // 1. Create assistant placeholder message in GENERATING status
         val assistantMsg = messageRepository.sendMessage(
             conversationId = conversationId,
@@ -26,6 +26,7 @@ class GenerateResponseUseCase(
             content = "",
             status = MessageStatus.GENERATING
         )
+        if (voiceResponse) messageRepository.updateMessageVoice(assistantMsg.id, true)
 
         // 2. Ensure LLM engine is initialized
         if (!localLlmEngine.isInitialized()) {

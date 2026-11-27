@@ -46,6 +46,9 @@ workManager = "2.10.0"
 litertlm = "0.18.0"
 navigationCompose = "2.8.8"
 commonmark = "0.30.1"
+sherpaOnnx = "v2.0.1"
+piperPhonemize = "v1.6.1"
+commonsCompress = "1.28.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -103,6 +106,9 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 litertlm-android = { group = "com.google.ai.edge.litertlm", name = "litertlm-android", version.ref = "litertlm" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 commonmark = { group = "org.commonmark", name = "commonmark", version.ref = "commonmark" }
+sherpa-onnx = { group = "com.github.k2-fsa.sherpa-onnx", name = "sherpa-onnx", version.ref = "sherpaOnnx" }
+piper-phonemize = { group = "com.github.csukuangfj.piper-phonemize", name = "piper-phonemize", version.ref = "piperPhonemize" }
+commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commonsCompress" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

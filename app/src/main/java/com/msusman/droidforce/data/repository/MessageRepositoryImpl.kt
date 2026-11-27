@@ -46,13 +46,19 @@ class MessageRepositoryImpl(
         messageDao.updateMessageContentAndStatus(id, content, status.name)
     }
 
+    override suspend fun updateMessageVoice(id: String, isVoice: Boolean, audioPath: String?) {
+        messageDao.updateMessageVoice(id, isVoice, audioPath)
+    }
+
     private fun MessageEntity.toDomain() = Message(
         id = id,
         conversationId = conversationId,
         role = Role.valueOf(role),
         content = content,
         createdAt = createdAt,
-        status = MessageStatus.valueOf(status)
+        status = MessageStatus.valueOf(status),
+        isVoice = isVoice,
+        audioPath = audioPath
     )
 
     private fun Message.toEntity() = MessageEntity(
@@ -61,6 +67,8 @@ class MessageRepositoryImpl(
         role = role.name,
         content = content,
         createdAt = createdAt,
-        status = status.name
+        status = status.name,
+        isVoice = isVoice,
+        audioPath = audioPath
     )
 }

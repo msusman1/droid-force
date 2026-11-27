@@ -26,5 +26,7 @@ data class MessageEntity(
     val role: String,
     val content: String,
     val createdAt: Long,
-    val status: String
+    val status: String,
+    val isVoice: Boolean = false,
+    val audioPath: String? = null
 )

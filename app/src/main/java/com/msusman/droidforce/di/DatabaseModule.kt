@@ -12,7 +12,7 @@ val databaseModule = module {
             androidContext(),
             AppDatabase::class.java,
             "droidforce.db"
-        ).addCallback(object : RoomDatabase.Callback() {
+        ).addMigrations(AppDatabase.MIGRATION_1_2).addCallback(object : RoomDatabase.Callback() {
             override fun onOpen(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                 super.onOpen(db)
                 // A process death must not leave an assistant response permanently spinning.

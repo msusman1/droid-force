@@ -73,3 +73,7 @@ The UI requests the model only when a new chat or an existing chat is opened wit
 - `ui`: Compose screens and ViewModels
 
 The runtime `ConversationConfig` and `initialMessages` APIs apply the model's embedded conversation template. The app does not hand-assemble Gemma special tokens. A single LiteRT-LM engine is reused, while each response gets a conversation reconstructed from persisted turns.
+
+## Optional offline voice models
+
+Voice input and spoken replies use sherpa-onnx on CPU. The first tap on the microphone offers an optional download; declining it leaves text chat available. The pack is about 146 MB to download and needs roughly 230 MB free while installing. It contains int8 multilingual Whisper tiny for Urdu/English transcription and int8 Piper Urdu (Fasih) and English (Lessac) voices for speech output. The installer uses a separate WorkManager pipeline, resumes partial downloads, verifies pinned SHA-256 hashes, and stores model files in app-private `files/voice-models/`. After installation, speech inference works without network access. Microphone access is requested only when recording begins; captured audio is discarded after transcription, while generated reply audio is kept in app cache for playback.

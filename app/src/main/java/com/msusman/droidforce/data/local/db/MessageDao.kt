@@ -27,6 +27,9 @@ interface MessageDao {
     @Query("UPDATE messages SET content = :content, status = :status WHERE id = :id")
     suspend fun updateMessageContentAndStatus(id: String, content: String, status: String)
 
+    @Query("UPDATE messages SET isVoice = :isVoice, audioPath = :audioPath WHERE id = :id")
+    suspend fun updateMessageVoice(id: String, isVoice: Boolean, audioPath: String?)
+
     @Query("DELETE FROM messages WHERE conversationId = :conversationId")
     suspend fun deleteMessagesForConversation(conversationId: String)
 }
